@@ -1,0 +1,50 @@
+version: '3'
+
+tasks:
+  iti:dev:
+    desc: Run the Go-based Internal Token Issuer
+    dir: cmd/iti
+    cmds:
+      - go run .
+
+  services:edge:
+    desc: Run the edge orchestrator (sync + async flow)
+    dir: python
+    cmds:
+      - python3 -m services.edge
+
+  services:svc-a:
+    desc: Run Service A demo (requires ITI)
+    dir: python
+    cmds:
+      - python3 -m services.service_a
+
+  services:svc-b:
+    desc: Run Service B demo (sync handoff + WT mint)
+    dir: python
+    cmds:
+      - python3 -m services.service_b
+
+  services:worker:
+    desc: Run Worker demo (resume WT)
+    dir: python
+    cmds:
+      - python3 -m services.worker
+
+  services:svc-c:
+    desc: Run Service C demo (async consumer)
+    dir: python
+    cmds:
+      - python3 -m services.service_c
+
+  demo:sync-flow:
+    desc: Execute end-to-end sync flow demo script
+    dir: python
+    cmds:
+      - python3 -m services.demo_sync_flow
+
+  demo:async-flow:
+    desc: Execute async flow demo script (enqueue + worker resume)
+    dir: python
+    cmds:
+      - python3 -m services.demo_async_flow
